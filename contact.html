@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | My Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Content -->
+  <div class="content">
+    <h1>Contact Me</h1>
+    <form>
+      <input type="text" placeholder="Your Name" required><br>
+      <input type="email" placeholder="Your Email" required><br>
+      <textarea placeholder="Your Message" required></textarea><br>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script>
+  const form = document.querySelector("form");
+  const sentMessage = document.createElement("p");
+  sentMessage.id = "sent-message";
+  sentMessage.textContent = "✅ Sent!";
+  form.appendChild(sentMessage);
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); // stop actual submission
+    sentMessage.style.display = "block";
+
+    // After 2 seconds, refresh to contact page
+    setTimeout(() => {
+      window.location.href = "contact.html";
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>
